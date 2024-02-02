@@ -37,7 +37,14 @@ void odometry() {
     }
 }
 
+/*
 void pointInDirection(double dir) {
+    double rad = dir / (2 * M_PI);
+    double heading_in_radians = (right_distance - left_distance) / track_width;
+    double rad * track_width = rdist - ldist
+    
+    double rval = 0;
+    rDrive.spinFor(rval, vex::degrees, false);
 
 }
 
@@ -48,3 +55,5 @@ void pointTowardsPoint(int x, int y) {
 void goToPoint(int x, int y) {
 
 }
+
+*/

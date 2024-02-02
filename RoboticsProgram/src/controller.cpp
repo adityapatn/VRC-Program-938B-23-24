@@ -3,7 +3,7 @@
 
 using namespace vex;
 
-//controls
+//controls listed below
 
 /*
 
@@ -19,19 +19,13 @@ Wings:
 R2 - wings out
 L2 - wings in
 
-Visor Intake:
-R1 - visor down
-L1 - visor up
+Motor Intake:
+R1 - intake
+L2 - outtake
 
-Flywheel:
+Puncher:
 
-X- spin forward
-A - spin backward
-Release all to stop.
 
-Lift:
-Up - lift up
-Down - lift down
 
 */
 

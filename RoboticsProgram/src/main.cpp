@@ -2,9 +2,9 @@
 #include "pneumatics.h"
 #include "odometry.h"
 #include "auton.h"
-#include "flywheel.h"
 #include "drive.h"
-#include "lift.h"
+#include "intake.h"
+#include "puncher.h"
 
 using namespace vex;
 
@@ -25,7 +25,7 @@ void pre_auton(void) {
 void autonomous(void) {
   //vex::thread odometry_thread(odometry);
 
-  matchAuton1();
+  matchAuton3();
 }
 
 //driver control
@@ -34,11 +34,10 @@ void usercontrol(void) {
 
     while (1) {
 
-      flywheel();
       pneumaticWings();
-      pneumaticIntake();
+      spinIntake();
       drive();
-      lift();
+      puncher();
 
       wait(20, msec);
 
@@ -49,7 +48,6 @@ int main() {
   // Set up callbacks for autonomous and driver control periods.
   Competition.autonomous(autonomous);
   Competition.drivercontrol(usercontrol);
-
 
   // Run the pre-autonomous function.
   pre_auton();

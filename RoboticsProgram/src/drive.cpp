@@ -12,15 +12,14 @@ double wheel_base = 13;
 
 double start_heading = 90;
 
-
 //defining drive motors
 
-vex::motor R1(vex::PORT17, vex::gearSetting::ratio6_1, true);
-vex::motor R2(vex::PORT18, vex::gearSetting::ratio6_1, false);
-vex::motor R3(vex::PORT19, vex::gearSetting::ratio6_1, false);
+vex::motor R1(vex::PORT11, vex::gearSetting::ratio6_1, true);
+vex::motor R2(vex::PORT12, vex::gearSetting::ratio6_1, false);
+vex::motor R3(vex::PORT5, vex::gearSetting::ratio6_1, false);
 vex::motor L1(vex::PORT10, vex::gearSetting::ratio6_1, false);
-vex::motor L2(vex::PORT8, vex::gearSetting::ratio6_1, true);
-vex::motor L3(vex::PORT9, vex::gearSetting::ratio6_1, true);
+vex::motor L2(vex::PORT19, vex::gearSetting::ratio6_1, true);
+vex::motor L3(vex::PORT4, vex::gearSetting::ratio6_1, true);
 
 vex::gyro Gyro = gyro(vex::triport(vex::PORT22).A);
 
@@ -33,11 +32,12 @@ smartdrive Drive(lDrive, rDrive, Gyro, wheel_circumference, track_width, wheel_b
 
 //this function is called when the driver control period starts, function -> function for easy modification here instead of main.cpp|"
 void driveFwd(int x) {
-    Drive.driveFor(x, distanceUnits::in, 90, velocityUnits::pct, true);
+    Drive.driveFor(x, distanceUnits::in, 90, velocityUnits::pct);
 }
 
-void turn(int x, char d) {
-    Drive.turnFor(right, x, vex::degrees);
+
+void turn(int x) {
+    Drive.turnFor(right, x, vex::degrees, 90, velocityUnits::pct);
 }
 
 void drive() {

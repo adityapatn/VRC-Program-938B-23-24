@@ -1,21 +1,23 @@
 #include "vex.h"
 #include "pid.h"
+#include "drive.h"
 
 using namespace vex;
 
 float setpoint = 0;
-float sensorvalue = 0;
-float error;
-float integral;
-float derivative;
+float sensorvalue = (lDrive.position(vex::degrees) + rDrive.position(vex::degrees)) / 2;;
 float prevError = 0;
 float kP = 1;
 float kI = 1;
 float kD = 1;
 
-void leftPID(int setpoint) {
-    while (true) {
+bool enableDrivePID = true;
+
+void PID(int setpoint) {
+    
+    while (enableDrivePID) {
         error = setpoint - sensorvalue;
+        
         integral = integral + error;
         if (error <= 0) {
             integral = 0;

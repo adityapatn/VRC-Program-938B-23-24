@@ -17,10 +17,10 @@ motor_group fwheel(F1);
 void flywheel() {
     if(con1.ButtonX.pressing()) {
             //turn wheel
-            fwheel.spin(directionType::fwd, 450, velocityUnits::rpm);
+            fwheel.spin(directionType::fwd, 350, velocityUnits::rpm);
         } else if(con1.ButtonA.pressing()) {
             //turn wheel
-            fwheel.spin(directionType::rev, 450, velocityUnits::rpm);
+            fwheel.spin(directionType::rev, 350, velocityUnits::rpm);
         } else {
             //hold position
             fwheel.stop(brakeType::coast);

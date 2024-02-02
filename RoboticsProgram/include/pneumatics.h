@@ -3,5 +3,5 @@
 
 extern vex::digital_out wings;
 
+
 void pneumaticWings();
-void pneumaticIntake();
