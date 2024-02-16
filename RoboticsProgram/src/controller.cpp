@@ -24,7 +24,10 @@ R1 - intake
 L2 - outtake
 
 Puncher:
+Up arrow - spin puncher
 
+Hang:
+Left arrow/Right arrow - extend hang
 
 
 */

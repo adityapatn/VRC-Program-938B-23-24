@@ -1,7 +1,9 @@
 #include "v5.h"
 #include "v5_vcs.h"
 
-float power;
-float integral;
-float error;
-float derivative;
+extern float setpoint;
+extern float integral;
+extern float power;
+extern float derivative;
+
+void PID();

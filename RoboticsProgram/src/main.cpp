@@ -5,6 +5,7 @@
 #include "drive.h"
 #include "intake.h"
 #include "puncher.h"
+#include "pid.h"
 
 using namespace vex;
 
@@ -13,7 +14,6 @@ competition Competition;
 //controller definition
 
 vex::controller con1 = controller(primary);
-
 //pre-auton runs before the autonomous period and resets the robot
 
 void pre_auton(void) {
@@ -25,7 +25,8 @@ void pre_auton(void) {
 void autonomous(void) {
   //vex::thread odometry_thread(odometry);
 
-  matchAuton3();
+  skillsAuton2();
+
 }
 
 //driver control
@@ -38,8 +39,9 @@ void usercontrol(void) {
       spinIntake();
       drive();
       puncher();
+      PID();
 
-      wait(20, msec);
+      wait(15, msec);
 
   }
 }

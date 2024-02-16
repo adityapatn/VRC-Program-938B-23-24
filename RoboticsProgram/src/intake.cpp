@@ -6,9 +6,8 @@ using namespace vex;
 //lift motor definition
 
 vex::motor I1(vex::PORT1, vex::gearSetting::ratio6_1, true);
-vex::motor I2(vex::PORT8, vex::gearSetting::ratio6_1, false);
 
-vex::motor_group intake(I1, I2);
+vex::motor_group intake(I1);
 
 //sets up lift program 
 

@@ -5,14 +5,15 @@
 
 using namespace std;
 
-double x = 0;
-double y = 0;
 
 void odometry() {
     lDrive.resetPosition();
     rDrive.resetPosition();
 
     double previous_distance_traveled = 0;
+
+    double x = 0;
+    double y = 0;
 
     while (true) {
 

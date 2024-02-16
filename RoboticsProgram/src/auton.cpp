@@ -2,6 +2,9 @@
 #include "drive.h"
 #include "flywheel.h"
 #include "lift.h"
+#include "puncher.h"
+#include "pneumatics.h"
+#include "intake.h"
 
 using namespace vex;
 
@@ -9,36 +12,46 @@ using namespace vex;
 
 //This autonomous program drives the robot forward forty inches
 
-void matchAuton1() {
-    Drive.driveFor(-100, distanceUnits::in, 90, velocityUnits::pct, true);
-}
-
 //this one drives the robot forward 24 inches and then backward 24 inches
 
-void matchAuton2() {
-    Drive.driveFor(24, distanceUnits::in, 90, velocityUnits::pct, true);
-    wait(25, timeUnits::msec);
-    Drive.driveFor(-24, distanceUnits::in, 90, velocityUnits::pct, true);
+void matchAuton1() {
+    drive(-40);
+    drive(12);
+    drive(-20);
 }
 
-void matchAuton3() {
-    Drive.driveFor(-40, distanceUnits::in, 90, velocityUnits::pct, true);
-    wait(25, timeUnits::msec);
-    Drive.driveFor(12, distanceUnits::in, 90, velocityUnits::pct, true);
-    wait(25, timeUnits::msec);
-    Drive.driveFor(-20, distanceUnits::in, 90, velocityUnits::pct, true);
-    wait(25, timeUnits::msec);
-    Drive.driveFor(12, distanceUnits::in, 90, velocityUnits::pct, true);
-    wait(25, timeUnits::msec);
-    Drive.driveFor(-20, distanceUnits::in, 90, velocityUnits::pct, true);
+void matchAuton2() {
+    drive(-8.8);
+    drive(38);
+    turn(45);
+    wings.set(true);
+    drive(14);
+    turn(45);
+    drive(20);
+    wings.set(false);
+    drive(-8);
+    turn(90);
+    drive(16);
+    turn(-45);
+    drive(24);
+    turn(-45);
+    wings.set(true);
+    drive(9.2);
+    turn(90);
+    drive(16.8);
+    wings.set(false);
+
 }
 
 void skillsAuton1() {
-    L.spinFor(2, timeUnits::sec, 450, velocityUnits::rpm);
-    fwheel.spin(directionType::fwd, 350, velocityUnits::rpm);
+    P.spin(directionType::fwd, 75, velocityUnits::rpm);
 }
 
 void skillsAuton2() {
-    L.spinFor(2, timeUnits::sec, 450, velocityUnits::rpm);
-    fwheel.spin(directionType::fwd, 350, velocityUnits::rpm);
+    intake.spinFor(directionType::rev, 25, timeUnits::sec, 450, velocityUnits::rpm);
+    //intake.spinFor(directionType::rev, 112.5, rotationUnits::rev, 75, velocityUnits::rpm, false);
+    drive(120);
+    drive(-120);
+    intake.spinFor(directionType::rev, 17, timeUnits::sec, 450, velocityUnits::rpm);
+    drive(180);
 }

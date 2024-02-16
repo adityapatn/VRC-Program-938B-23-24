@@ -6,3 +6,4 @@ extern double wheel_radius;
 extern double wheel_circumference;
 extern double start_heading;
 extern double track_width;
+vex::brain Brain;

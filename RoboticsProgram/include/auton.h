@@ -4,5 +4,5 @@
 
 void matchAuton1();
 void matchAuton2();
-void matchAuton3();
 void skillsAuton1();
+void skillsAuton2();
